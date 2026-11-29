@@ -1,7 +1,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import type { PointerEvent } from 'react'
-import { questions, explanations } from './questions'
+import { questions } from './questions'
 import type { Item, Language } from './questions'
 import './App.css'
 
@@ -348,9 +348,6 @@ function App() {
       .replace('AD', 'Kr. u.')
   }
 
-  const explanation =
-    explanations[questions.indexOf(question)]?.[language]
-
   return (
     <div className="site">
       <header>
@@ -448,17 +445,23 @@ function App() {
 
             <div className="rules-score">
               <div>
-                <span>{t('Hibátlan sorrend', 'Perfect order')}</span>
+                <span>
+                  {t('Hibátlan sorrend', 'Perfect order')}
+                </span>
                 <b>+3</b>
               </div>
 
               <div>
-                <span>{t('Legalább 75% pontosság', 'At least 75% accuracy')}</span>
+                <span>
+                  {t('Legalább 75% pontosság', 'At least 75% accuracy')}
+                </span>
                 <b>+2</b>
               </div>
 
               <div>
-                <span>{t('Legalább 50% pontosság', 'At least 50% accuracy')}</span>
+                <span>
+                  {t('Legalább 50% pontosság', 'At least 50% accuracy')}
+                </span>
                 <b>+1</b>
               </div>
 
@@ -468,12 +471,22 @@ function App() {
               </div>
 
               <div>
-                <span>{t('Hibátlan válasz 10 mp alatt', 'Perfect answer within 10 seconds')}</span>
+                <span>
+                  {t(
+                    'Hibátlan válasz 10 mp alatt',
+                    'Perfect answer within 10 seconds'
+                  )}
+                </span>
                 <b>+1</b>
               </div>
 
               <div>
-                <span>{t('Minden harmadik hibátlan kör egymás után', 'Every third consecutive perfect round')}</span>
+                <span>
+                  {t(
+                    'Minden harmadik hibátlan kör egymás után',
+                    'Every third consecutive perfect round'
+                  )}
+                </span>
                 <b>+1</b>
               </div>
             </div>
@@ -567,8 +580,8 @@ function App() {
                 )}
               </p>
 
-              <a href="mailto:tothsebendek@gmail.com?subject=RANKED%20Online">
-                tothsebendek@gmail.com
+              <a href="mailto:tothsbenedek@gmail.com?subject=RANKED%20Online">
+                tothsbenedek@gmail.com
               </a>
             </div>
           </section>
@@ -742,18 +755,14 @@ function App() {
 
                       <div className="solution-content">
                         <strong>{item[language]}</strong>
-                        <span className="value">{itemValue(item)}</span>
+
+                        <span className="value">
+                          {itemValue(item)}
+                        </span>
                       </div>
                     </div>
                   ))}
                 </div>
-
-                {explanation && (
-                  <div className="explanation">
-                    <h3>{t('Magyarázat', 'Explanation')}</h3>
-                    <p>{explanation}</p>
-                  </div>
-                )}
 
                 {question.note && (
                   <p className="small">{question.note}</p>
@@ -761,20 +770,26 @@ function App() {
 
                 <div className="points-summary">
                   <div>
-                    <span>{t('Válaszért kapott pont', 'Answer points')}</span>
+                    <span>
+                      {t('Válaszért kapott pont', 'Answer points')}
+                    </span>
                     <b>+{points - speedBonus - streakBonus}</b>
                   </div>
 
                   {speedBonus > 0 && (
                     <div>
-                      <span>{t('Gyorsasági bónusz', 'Speed bonus')}</span>
+                      <span>
+                        {t('Gyorsasági bónusz', 'Speed bonus')}
+                      </span>
                       <b>+{speedBonus}</b>
                     </div>
                   )}
 
                   {streakBonus > 0 && (
                     <div>
-                      <span>{t('Sorozatbónusz', 'Streak bonus')}</span>
+                      <span>
+                        {t('Sorozatbónusz', 'Streak bonus')}
+                      </span>
                       <b>+{streakBonus}</b>
                     </div>
                   )}
@@ -786,7 +801,9 @@ function App() {
 
                     {items.map((item, index) => (
                       <div key={item.hu}>
-                        <span>{index + 1}. {item[language]}</span>
+                        <span>
+                          {index + 1}. {item[language]}
+                        </span>
 
                         <span
                           className={
@@ -863,7 +880,7 @@ function App() {
       </main>
 
       <footer>
-        <span>RANKED / V1.1</span>
+        <span>RANKED </span>
         <span>{t('Gondolkodj gyorsan.', 'Think fast.')}</span>
       </footer>
     </div>
