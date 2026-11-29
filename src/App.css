@@ -23,7 +23,8 @@ button {
 }
 
 button:focus-visible,
-.rank-card:focus-visible {
+.rank-card:focus-visible,
+a:focus-visible {
   outline: 2px solid #777;
   outline-offset: 4px;
 }
@@ -52,6 +53,23 @@ header {
   font-size: 24px;
   font-weight: 900;
   letter-spacing: -1.5px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.rules-link {
+  border: none;
+  background: none;
+  font-size: 13px;
+  padding: 8px 0;
+}
+
+.rules-link:hover {
+  text-decoration: underline;
 }
 
 .languages {
@@ -105,6 +123,12 @@ h2 {
   line-height: 1.05;
   letter-spacing: -1.8px;
   margin: 20px 0 12px;
+}
+
+h3 {
+  font-size: 21px;
+  letter-spacing: -0.5px;
+  margin: 0 0 12px;
 }
 
 .intro {
@@ -179,7 +203,7 @@ h2 {
 .small {
   font-size: 12px;
   line-height: 1.6;
-  color: #777;
+  color: #666;
   margin: 14px 0;
 }
 
@@ -196,6 +220,31 @@ h2 {
 .record strong {
   font-family: monospace;
   font-size: 24px;
+}
+
+.online {
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid #aaa;
+}
+
+.online h3 {
+  font-size: 23px;
+  margin: 12px 0;
+}
+
+.online p:not(.eyebrow) {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #666;
+}
+
+.online a {
+  color: #141414;
+  font-size: 14px;
+  font-weight: bold;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
 }
 
 .stats {
@@ -231,9 +280,16 @@ h2 {
 
 .stats b {
   font-family: monospace;
-  font-size: 20px;
+  font-size: 22px;
   color: #141414;
   letter-spacing: 0;
+}
+
+.round-type {
+  font-family: monospace;
+  font-size: 12px;
+  color: #666;
+  margin-top: 13px;
 }
 
 .clock {
@@ -262,8 +318,16 @@ h2 {
   transition: width 0.2s linear;
 }
 
+.clock.urgent span {
+  color: #a22d2d;
+}
+
+.clock.urgent .track div {
+  background: #a22d2d;
+}
+
 .direction {
-  color: #777;
+  color: #666;
   font-size: 13px;
   line-height: 1.5;
   margin-bottom: 25px;
@@ -304,14 +368,14 @@ h2 {
 }
 
 .rank-card strong {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.4;
   flex: 1;
 }
 
 .position {
   font-size: 12px;
-  color: #888;
+  color: #777;
   font-family: monospace;
   min-width: 22px;
 }
@@ -323,66 +387,152 @@ h2 {
 }
 
 .rank-card img {
-  width: 58px;
-  height: 42px;
+  width: 65px;
+  height: 45px;
   object-fit: cover;
   border: 1px solid #bbb;
   pointer-events: none;
 }
 
 .rank-card.solution {
+  min-height: 92px;
+  padding: 17px;
   cursor: default;
   touch-action: auto;
+  user-select: text;
 }
 
 .rank-card.solution:hover {
   background: #f2f1ed;
 }
 
+.solution-title {
+  font-size: 23px;
+  margin-top: 28px;
+  margin-bottom: 17px;
+}
+
+.solution-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.solution-content strong {
+  font-size: 16px;
+}
+
 .value {
+  display: block;
   font-family: monospace;
-  font-size: 12px;
+  font-size: clamp(21px, 5vw, 30px);
   font-weight: bold;
-  text-align: right;
+  letter-spacing: -1px;
+  overflow-wrap: anywhere;
 }
 
 .feedback {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 0;
-  margin-bottom: 20px;
-  border-bottom: 2px solid #141414;
-  font-size: 19px;
+  padding: 18px 0;
+  margin: 20px 0;
+  border-top: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
 }
 
-.feedback.right {
+.right {
   color: #275d39;
 }
 
-.feedback.wrong {
+.wrong {
   color: #a22d2d;
 }
 
-.feedback span {
+.feedback h3 {
+  font-size: 26px;
+  margin: 0 0 5px;
+}
+
+.feedback p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.feedback > strong {
   font-family: monospace;
-  font-weight: bold;
+  font-size: 48px;
+  letter-spacing: -4px;
+}
+
+.continue-note {
+  padding-left: 13px;
+  border-left: 2px solid #141414;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.explanation {
+  margin: 26px 0;
+  padding: 20px 0;
+  border-top: 1px solid #aaa;
+  border-bottom: 1px solid #aaa;
+}
+
+.explanation h3 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.explanation p {
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0;
+  color: #444;
+}
+
+.points-summary {
+  margin-top: 20px;
+}
+
+.points-summary > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 0;
+  font-size: 14px;
+  border-bottom: 1px solid #ccc;
+}
+
+.points-summary b {
+  font-family: monospace;
+  font-size: 17px;
 }
 
 .your-order {
   margin-top: 25px;
 }
 
+.your-order h3 {
+  font-size: 18px;
+}
+
 .your-order > div {
   display: flex;
   justify-content: space-between;
-  font-size: 13px;
-  padding: 9px 0;
+  font-size: 14px;
+  padding: 10px 0;
   border-bottom: 1px solid #ccc;
 }
 
+.your-order > div span:last-child {
+  font-weight: bold;
+}
+
 .big-score {
-  font-size: clamp(75px, 14vw, 115px);
+  font-size: clamp(75px, 14vw, 130px);
   font-weight: 900;
   letter-spacing: -6px;
   line-height: 1;
@@ -425,6 +575,74 @@ h2 {
   margin: 20px auto;
 }
 
+.rules-background {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.rules-panel {
+  background: #f2f1ed;
+  border: 2px solid #141414;
+  width: 100%;
+  max-width: 540px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: 30px;
+}
+
+.rules-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #141414;
+  padding-bottom: 15px;
+}
+
+.rules-heading h2 {
+  font-size: 29px;
+  margin: 0;
+}
+
+.rules-heading button {
+  background: none;
+  border: none;
+  font-size: 30px;
+  padding: 0 5px;
+}
+
+.rules-panel ol {
+  padding-left: 20px;
+  margin: 22px 0 30px;
+}
+
+.rules-panel li {
+  font-size: 14px;
+  line-height: 1.6;
+  padding-left: 5px;
+  margin-bottom: 12px;
+}
+
+.rules-score > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid #bbb;
+  font-size: 13px;
+}
+
+.rules-score b {
+  font-family: monospace;
+  font-size: 16px;
+}
+
 footer {
   display: flex;
   justify-content: space-between;
@@ -444,6 +662,23 @@ footer {
     height: 60px;
   }
 
+  .logo {
+    font-size: 21px;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  .rules-link {
+    font-size: 11px;
+  }
+
+  .languages button {
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+
   .home,
   .game,
   .end {
@@ -457,7 +692,7 @@ footer {
   }
 
   .stats b {
-    font-size: 16px;
+    font-size: 17px;
   }
 
   .rank-card {
@@ -479,8 +714,17 @@ footer {
     min-width: 18px;
   }
 
+  .rank-card.solution {
+    min-height: 82px;
+    padding: 13px;
+  }
+
+  .solution-content strong {
+    font-size: 14px;
+  }
+
   .value {
-    font-size: 10px;
+    font-size: 23px;
   }
 
   .sample div {
@@ -490,5 +734,25 @@ footer {
 
   .sample div:nth-child(2) {
     transform: translateX(5px);
+  }
+
+  .feedback h3 {
+    font-size: 22px;
+  }
+
+  .feedback > strong {
+    font-size: 40px;
+  }
+
+  .rules-panel {
+    padding: 22px;
+  }
+
+  .rules-heading h2 {
+    font-size: 24px;
+  }
+
+  .explanation p {
+    font-size: 15px;
   }
 }
